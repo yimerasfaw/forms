@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Modern Registration Form | Secure Signup</title>
+  <!-- Google Fonts & simple reset -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card container */
+    .register-container {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 880px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* two column layout: left visual, right form */
+    .register-grid {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .brand-side {
+      background: linear-gradient(145deg, #4f46e5, #7c3aed);
+      flex: 1.2;
+      padding: 2rem 1.8rem;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .brand-side h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-side h1 span {
+      display: block;
+      font-weight: 500;
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-top: 0.5rem;
+      letter-spacing: 0px;
+    }
+
+    .brand-icon {
+      font-size: 3rem;
+      background: rgba(255,255,255,0.2);
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 35px;
+      backdrop-filter: blur(4px);
+    }
+
+    .brand-features {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .brand-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .brand-features li span:first-child {
+      font-size: 1.3rem;
+    }
+
+    .form-side {
+      flex: 2;
+      padding: 2rem 2rem 2.2rem;
+      background: white;
+    }
+
+    .form-side h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-side .sub {
+      color: #5b6e8c;
+      margin-bottom: 1.8rem;
+      border-left: 3px solid #7c3aed;
+      padding-left: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    /* form groups */
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .form-group.full-width {
+      flex: 1 1 100%;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    label .required-star {
+      color: #e11d48;
+      font-size: 1rem;
+    }
+
+    input, select {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      background-color: #fefefe;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+    }
+
+    input.error-input, select.error-input {
+      border-color: #e11d48;
+      background-color: #fff0f2;
+    }
+
+    .error-message {
+      font-size: 0.7rem;
+      color: #e11d48;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-weight: 500;
+    }
+
+    .password-strength {
+      margin-top: 0.3rem;
+      font-size: 0.7rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .strength-bar {
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      flex: 1;
+      transition: 0.2s;
+    }
+
+    .strength-text {
+      font-weight: 600;
+      min-width: 70px;
+      text-align: right;
+    }
+
+    .checkbox-group {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.8rem 0 1rem;
+    }
+
+    .checkbox-group input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #7c3aed;
+    }
+
+    .checkbox-group label {
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .btn-submit {
+      background: linear-gradient(95deg, #4f46e5, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 2rem;
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      margin-top: 0.8rem;
+      box-shadow: 0 8px 14px -6px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -8px rgba(79, 70, 229, 0.5);
+      background: linear-gradient(95deg, #4338ca, #6d28d9);
+    }
+
+    .btn-submit:active {
+      transform: translateY(1px);
+    }
+
+    .success-message {
+      background: #dcfce7;
+      border-left: 5px solid #22c55e;
+      padding: 1rem;
+      border-radius: 1rem;
+      margin-top: 1.2rem;
+      color: #166534;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    hr {
+      margin: 1rem 0 0.5rem;
+      border: none;
+      height: 1px;
+      background: #eef2ff;
+    }
+
+    @media (max-width: 700px) {
+      .register-grid {
+        flex-direction: column;
+      }
+      .brand-side {
+        text-align: center;
+        align-items: center;
+      }
+      .brand-features {
+        text-align: left;
+      }
+      .form-side {
+        padding: 1.8rem;
+      }
+      .form-row {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="register-container">
+  <div class="register-grid">
+    <!-- left branding area -->
+    <div class="brand-side">
+      <div class="brand-icon">✨</div>
+      <h1>Create account <span>Join our creative community</span></h1>
+      <ul class="brand-features">
+        <li><span>✅</span> <span>Secure & encrypted</span></li>
+        <li><span>🚀</span> <span>Access exclusive features</span></li>
+        <li><span>🎨</span> <span>Personal dashboard</span></li>
+      </ul>
+    </div>
+
+    <!-- right registration form -->
+    <div class="form-side">
+      <h2>Registration</h2>
+      <div class="sub">Please fill in your details to get started</div>
+
+      <form id="registerForm" novalidate>
+        <!-- row: first & last name -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name <span class="required-star">*</span></label>
+            <input type="text" id="firstName" placeholder="John" autocomplete="given-name">
+            <div class="error-message" id="firstNameError"></div>
+          </div>
+          <div class="form-group">
+            <label>Last name <span class="required-star">*</span></label>
+            <input type="text" id="lastName" placeholder="Doe" autocomplete="family-name">
+            <div class="error-message" id="lastNameError"></div>
+          </div>
+        </div>
+
+        <!-- email -->
+        <div class="form-group full-width">
+          <label>Email address <span class="required-star">*</span></label>
+          <input type="email" id="email" placeholder="hello@example.com" autocomplete="email">
+          <div class="error-message" id="emailError"></div>
+        </div>
+
+        <!-- password & strength indicator -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Password <span class="required-star">*</span></label>
+            <input type="password" id="password" placeholder="Create a strong password" autocomplete="new-password">
+            <div class="password-strength">
+              <div class="strength-bar" id="strengthBar"></div>
+              <span class="strength-text" id="strengthText">weak</span>
+            </div>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+          <div class="form-group">
+            <label>Confirm password <span class="required-star">*</span></label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password">
+            <div class="error-message" id="confirmError"></div>
+          </div>
+        </div>
+
+        <!-- country select -->
+        <div class="form-group full-width">
+          <label>Country <span class="required-star">*</span></label>
+          <select id="country">
+            <option value="" disabled selected>-- Select your country --</option>
+            <option value="US">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="CA">Canada</option>
+            <option value="AU">Australia</option>
+            <option value="IN">India</option>
+            <option value="DE">Germany</option>
+            <option value="FR">France</option>
+            <option value="BR">Brazil</option>
+            <option value="JP">Japan</option>
+            <option value="OTHER">Other</option>
+          </select>
+          <div class="error-message" id="countryError"></div>
+        </div>
+
+        <!-- terms checkbox -->
+        <div class="form-group full-width checkbox-group">
+          <input type="checkbox" id="termsCheckbox">
+          <label for="termsCheckbox">I agree to the <strong>Terms of Service</strong> and <strong>Privacy Policy</strong> <span class="required-star">*</span></label>
+        </div>
+        <div class="error-message" id="termsError" style="margin-top: -0.5rem;"></div>
+
+        <button type="submit" class="btn-submit">Register now →</button>
+        <hr />
+        <div style="font-size: 0.7rem; text-align: center; color: #7e8b9d;">Already have an account? <a href="#" style="color:#7c3aed;">Sign in</a></div>
+      </form>
+
+      <!-- success message toast -->
+      <div id="successMessage" class="success-message hidden">
+        <span>🎉</span> <span id="successText">Account created successfully!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const form = document.getElementById('registerForm');
+    const firstName = document.getElementById('firstName');
+    const lastName = document.getElementById('lastName');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const country = document.getElementById('country');
+    const termsCheckbox = document.getElementById('termsCheckbox');
+    
+    // error spans
+    const firstNameErr = document.getElementById('firstNameError');
+    const lastNameErr = document.getElementById('lastNameError');
+    const emailErr = document.getElementById('emailError');
+    const passwordErr = document.getElementById('passwordError');
+    const confirmErr = document.getElementById('confirmError');
+    const countryErr = document.getElementById('countryError');
+    const termsErr = document.getElementById('termsError');
+    
+    // strength elements
+    const strengthBar = document.getElementById('strengthBar');
+    const strengthText = document.getElementById('strengthText');
+    
+    const successDiv = document.getElementById('successMessage');
+    const successTextSpan = document.getElementById('successText');
+    
+    // Helper: clear all error styles & messages
+    function clearFieldErrors() {
+      const inputs = [firstName, lastName, email, password, confirmPassword, country];
+      inputs.forEach(input => {
+        if(input) input.classList.remove('error-input');
+      });
+      if(termsCheckbox) termsCheckbox.classList?.remove('error-input');
+      const errorSpans = [firstNameErr, lastNameErr, emailErr, passwordErr, confirmErr, countryErr, termsErr];
+      errorSpans.forEach(span => { if(span) span.innerHTML = ''; });
+    }
+    
+    // Real-time password strength (visual bar)
+    function evaluatePasswordStrength(pwd) {
+      if(!pwd) { 
+        strengthBar.style.background = '#e2e8f0';
+        strengthBar.style.width = '0%';
+        strengthText.innerText = 'weak';
+        strengthText.style.color = '#e11d48';
+        return 0;
+      }
+      let score = 0;
+      if(pwd.length >= 6) score++;
+      if(pwd.length >= 10) score++;
+      if(/[A-Z]/.test(pwd)) score++;
+      if(/[0-9]/.test(pwd)) score++;
+      if(/[^A-Za-z0-9]/.test(pwd)) score++;
+      
+      let strengthLevel = 0;
+      let barColor = '#e11d48';
+      let label = 'Weak';
+      if(score <= 2) { strengthLevel = 20; barColor = '#e11d48'; label = 'Weak'; }
+      else if(score === 3) { strengthLevel = 50; barColor = '#f59e0b'; label = 'Fair'; }
+      else if(score === 4) { strengthLevel = 75; barColor = '#3b82f6'; label = 'Good'; }
+      else { strengthLevel = 100; barColor = '#22c55e'; label = 'Strong'; }
+      
+      strengthBar.style.background = barColor;
+      strengthBar.style.width = strengthLevel + '%';
+      strengthText.innerText = label;
+      strengthText.style.color = barColor;
+      return score;
+    }
+    
+    // password live listener
+    password.addEventListener('input', function() {
+      evaluatePasswordStrength(password.value);
+      // also clear password error while typing
+      if(passwordErr.innerHTML) passwordErr.innerHTML = '';
+      password.classList.remove('error-input');
+      // if confirm has error re-check on confirm later, but we can keep sync
+      if(confirmPassword.value) validateConfirmPassword();
+    });
+    
+    function validateConfirmPassword() {
+      if(password.value !== confirmPassword.value) {
+        confirmErr.innerHTML = '✘ Passwords do not match';
+        confirmPassword.classList.add('error-input');
+        return false;
+      } else {
+        confirmErr.innerHTML = '';
+        confirmPassword.classList.remove('error-input');
+        return true;
+      }
+    }
+    
+    confirmPassword.addEventListener('input', validateConfirmPassword);
+    
+    // Real-time email format check (live optional)
+    email.addEventListener('input', function() {
+      if(emailErr.innerHTML) emailErr.innerHTML = '';
+      email.classList.remove('error-input');
+    });
+    
+    // main validation function
+    function validateForm() {
+      let isValid = true;
+      clearFieldErrors();
+      
+      // first name validation
+      const firstNameVal = firstName.value.trim();
+      if(firstNameVal === '') {
+        firstNameErr.innerHTML = '✘ First name is required';
+        firstName.classList.add('error-input');
+        isValid = false;
+      } else if(firstNameVal.length < 2) {
+        firstNameErr.innerHTML = '✘ At least 2 characters';
+        firstName.classList.add('error-input');
+        isValid = false;
+      } else {
+        firstNameErr.innerHTML = '';
+        firstName.classList.remove('error-input');
+      }
+      
+      // last name
+      const lastNameVal = lastName.value.trim();
+      if(lastNameVal === '') {
+        lastNameErr.innerHTML = '✘ Last name is required';
+        lastName.classList.add('error-input');
+        isValid = false;
+      } else if(lastNameVal.length < 2) {
+        lastNameErr.innerHTML = '✘ At least 2 characters';
+        lastName.classList.add('error-input');
+        isValid = false;
+      } else {
+        lastNameErr.innerHTML = '';
+        lastName.classList.remove('error-input');
+      }
+      
+      // email validation (RFC-like)
+      const emailVal = email.value.trim();
+      const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+      if(emailVal === '') {
+        emailErr.innerHTML = '✘ Email address is required';
+        email.classList.add('error-input');
+        isValid = false;
+      } else if(!emailPattern.test(emailVal)) {
+        emailErr.innerHTML = '✘ Enter a valid email (e.g., name@domain.com)';
+        email.classList.add('error-input');
+        isValid = false;
+      } else {
+        emailErr.innerHTML = '';
+        email.classList.remove('error-input');
+      }
+      
+      // password validation
+      const pwd = password.value;
+      if(pwd === '') {
+        passwordErr.innerHTML = '✘ Password is required';
+        password.classList.add('error-input');
+        isValid = false;
+      } else if(pwd.length < 6) {
+        passwordErr.innerHTML = '✘ Password must be at least 6 characters';
+        password.classList.add('error-input');
+        isValid = false;
+      } else {
+        // check strength for minimum complexity (optional but we can enforce: at least moderate)
+        const score = evaluatePasswordStrength(pwd);
+        if(score < 2) {
+          passwordErr.innerHTML = '✘ Password too weak. Use letters + numbers or symbols.';
+          password.classList.add('error-input');
+          isValid = false;
+        } else {
+          passwordErr.innerHTML = '';
+          password.classList.remove('error-input');
+        }
+      }
+      
+      // confirm password
+      if(confirmPassword.value !== pwd) {
+        confirmErr.innerHTML = '✘ Passwords do not match';
+        confirmPassword.classList.add('error-input');
+        isValid = false;
+      } else {
+        if(confirmErr.innerHTML) confirmErr.innerHTML = '';
+        confirmPassword.classList.remove('error-input');
+      }
+      
+      // country selection
+      const countryVal = country.value;
+      if(!countryVal) {
+        countryErr.innerHTML = '✘ Please select your country';
+        country.classList.add('error-input');
+        isValid = false;
+      } else {
+        countryErr.innerHTML = '';
+        country.classList.remove('error-input');
+      }
+      
+      // terms & conditions
+      if(!termsCheckbox.checked) {
+        termsErr.innerHTML = '✘ You must agree to the Terms & Privacy Policy';
+        termsCheckbox.classList.add('error-input');
+        isValid = false;
+      } else {
+        termsErr.innerHTML = '';
+        termsCheckbox.classList.remove('error-input');
+      }
+      
+      return isValid;
+    }
+    
+    // display success and reset / show info
+    function showSuccessMessage(userData) {
+      // Build pretty summary
+      const fullName = `${userData.firstName} ${userData.lastName}`;
+      successTextSpan.innerHTML = `✨ Welcome ${fullName}! Your account has been registered successfully. (${userData.email}) ✨`;
+      successDiv.classList.remove('hidden');
+      // automatically hide after 5 seconds
+      setTimeout(() => {
+        successDiv.classList.add('hidden');
+      }, 5000);
+      // optional: scroll to success message
+      successDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    
+    // simulate registration (prevent actual page reload)
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // validate everything
+      const isValid = validateForm();
+      if(!isValid) {
+        // if any error, ensure strength bar re-evaluated
+        evaluatePasswordStrength(password.value);
+        return;
+      }
+      
+      // gather data for success simulation
+      const userInfo = {
+        firstName: firstName.value.trim(),
+        lastName: lastName.value.trim(),
+        email: email.value.trim(),
+        country: country.options[country.selectedIndex]?.text || country.value,
+      };
+      
+      // optional: extra highlight - disable button briefly (avoid double)
+      const submitBtn = document.querySelector('.btn-submit');
+      const originalText = submitBtn.innerText;
+      submitBtn.innerText = 'Creating...';
+      submitBtn.disabled = true;
+      
+      // simulate async registration (tiny delay to show effect)
+      setTimeout(() => {
+        showSuccessMessage(userInfo);
+        // optionally reset form? we don't reset because user may want to keep data, but typical: 
+        // but we can optionally reset after success? better to not reset automatically for UX, but keep fields.
+        // for demo: just enable button & reset success? no - we leave form filled.
+        submitBtn.innerText = originalText;
+        submitBtn.disabled = false;
+        
+        // optional: if you want to clear success after message but keep form - perfect.
+        // also we can reset borders/errors (already ok)
+        // but we can also clear password strength re-evaluate.
+        evaluatePasswordStrength(password.value);
+        
+        // after success we optionally scroll success
+        setTimeout(() => {
+          if(successDiv.classList.contains('hidden') === false) {
+            // keep visible, let timeout handle hide
+          }
+        }, 100);
+      }, 600);
+    });
+    
+    // extra interactive: live country fix
+    country.addEventListener('change', function() {
+      if(country.value) {
+        countryErr.innerHTML = '';
+        country.classList.remove('error-input');
+      }
+    });
+    
+    termsCheckbox.addEventListener('change', function() {
+      if(termsCheckbox.checked) {
+        termsErr.innerHTML = '';
+        termsCheckbox.classList.remove('error-input');
+      } else {
+        // don't show error immediately until submit, just optional style
+      }
+    });
+    
+    // optional: email regex live blur for better ux
+    email.addEventListener('blur', function() {
+      const emailVal = email.value.trim();
+      const pattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+      if(emailVal !== '' && !pattern.test(emailVal)) {
+        emailErr.innerHTML = '✘ Invalid email format';
+        email.classList.add('error-input');
+      } else if(emailVal === '') {
+        // do not force error on blur to avoid aggressive, but we keep empty as potential
+      } else {
+        emailErr.innerHTML = '';
+        email.classList.remove('error-input');
+      }
+    });
+    
+    // initial strength load
+    evaluatePasswordStrength('');
+    // helper for confirm initial check if both filled
+    function initialClear() {
+      clearFieldErrors();
+    }
+    initialClear();
+  })();
+</script>
+</body>
+</html>
